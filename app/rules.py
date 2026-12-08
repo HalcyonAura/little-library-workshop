@@ -4,14 +4,14 @@ from datetime import date
 
 LOAN_DAYS = 14
 MAX_BOOKS = 3
-FEE_PER_DAY = 0.50
+FEE_PER_DAY = 0.25
 
 
 def late_fee(days_late):
-    """Return the late fee in cents as an integer."""
+    """Return the late fee in dollars and cents, capped at $5.00."""
     if days_late <= 0:
         return 0.0
-    return round(days_late * FEE_PER_DAY, 2)
+    return min(round(days_late * FEE_PER_DAY, 2), 5.0)
 
 
 def is_overdue(due_date, today):
