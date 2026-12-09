@@ -14,7 +14,7 @@ def library():
 def index():
     q = request.args.get("q", "")
     books = library().list_books(q=q, sort=request.args.get("sort"))
-    return render_template("index.html", books=books, q=q, total=len(library().books))
+    return render_template("index.html", books=books, q=q, total=len(books))
 
 
 @web.get("/books/<int:book_id>")

@@ -8,10 +8,11 @@
 
 ## How did you check it?
 
-<!-- Steps you followed in the running app, and what you saw before and after. -->
+<!-- Which tests you ran or added, and any manual steps. -->
 
 ## Checklist
 
 - [ ] One problem per pull request
 - [ ] No unrelated changes
-- [ ] I ran the app and tried the change
+- [ ] `pytest` and `flake8` pass
+- [ ] I removed the `xfail` marker if I fixed a known failing test

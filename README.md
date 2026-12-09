@@ -22,7 +22,7 @@ library are checked out, who has them, and what is overdue.
 - A book is overdue the day after its due date.
 - Late fee: $0.25 per day, capped at $5.00 per book.
 
-## Instalation
+## Installation
 
 You need Python 3.9 or newer.
 
@@ -34,7 +34,7 @@ python -m venv venv
 source venv/bin/activate        # macOS / Linux
 venv\Scripts\activate           # Windows (Command Prompt)
 
-pip install -r requirements
+pip install -r requirements.txt
 ```
 
 ## Run the app
@@ -43,12 +43,21 @@ pip install -r requirements
 python run.py
 ```
 
-Then open <http://localhost:5000> in your browser. Press `Ctrl+C` to stop the server.
+Then open <http://localhost:5001> in your browser. Press `Ctrl+C` to stop the server.
 
-## Checking your changes
+## Run the tests and the linter
 
-This project has no automated tests. Check a change by running the app and trying the
-feature you changed, and describe what you tried in your pull request.
+```bash
+pip install -r requirements-dev.txt
+pytest
+flake8 app tests run.py
+```
+
+Some tests are marked `xfail`. They describe known problems that have not been fixed yet.
+Run `pytest -rx` to list them. When you fix one, remove its `@pytest.mark.xfail` line in
+the same pull request.
+
+Every push and pull request is checked automatically by GitHub Actions (`.github/workflows/ci.yml`).
 
 ## Project layout
 

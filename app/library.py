@@ -23,9 +23,10 @@ class Library:
         return self.books.get(book_id)
 
     def search(self, query):
+        query = query.lower()
         """Return books whose title or author contains the query text."""
         return [b for b in self.books.values()
-                if query in b["title"] or query in b["author"]]
+                if query in b["title"].lower() or query in b["author"].lower()]
 
     def list_books(self, q=None, sort=None, available=None):
         books = self.search(q) if q else list(self.books.values())
@@ -58,6 +59,8 @@ class Library:
             raise LookupError("Member not found")
         if not book["available"]:
             raise ValueError("Book already checked out")
+        if book_id in member["borrowed"]:
+            raise ValueError("Member already has this book checked out")
         if len(member["borrowed"]) > MAX_BOOKS:
             raise ValueError("Member has reached the borrowing limit")
         book["available"] = False
