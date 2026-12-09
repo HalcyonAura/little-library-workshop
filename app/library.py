@@ -57,6 +57,8 @@ class Library:
             raise LookupError("Book not found")
         if member is None:
             raise LookupError("Member not found")
+        if not book["available"]:
+            raise ValueError("Book already checked out")
         if book_id in member["borrowed"]:
             raise ValueError("Member already has this book checked out")
         if len(member["borrowed"]) > MAX_BOOKS:
