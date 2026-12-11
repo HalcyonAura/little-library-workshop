@@ -24,8 +24,9 @@ typos, and missing tests.
    `git switch -c yourname/short-description upstream/main`
 2. Make the smallest change that fixes the problem. Do not reformat or rename unrelated code.
 3. Fix the **cause** of the problem, not just the symptom.
-4. Run the app and try the feature you changed. Note the exact steps you used,
-   because you will describe them in your pull request.
+4. Run the app and try the feature you changed. Note the exact steps you used, because you will describe them in your pull request.
+5. Add or update a test. If a test for your bug is marked `xfail`, remove the marker.
+6. Run `pytest` and `flake8 app tests run.py`. Both must pass.
 
 ## 4. Commit
 
