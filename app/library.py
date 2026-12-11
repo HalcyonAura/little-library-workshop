@@ -56,6 +56,8 @@ class Library:
             raise LookupError("Book not found")
         if member is None:
             raise LookupError("Member not found")
+        if not book["available"]:
+            raise ValueError("Book is already checked out")
         if len(member["borrowed"]) > MAX_BOOKS:
             raise ValueError("Member has reached the borrowing limit")
         book["available"] = False
@@ -72,11 +74,15 @@ class Library:
         if book["available"]:
             raise ValueError("Book is not checked out")
         fee = late_fee(days_overdue(book["due_date"], today))
+        # Remove the book from the borrower's borrowed list
+        member = self.members.get(book["borrower"])
+        if member:
+            while book_id in member["borrowed"]:
+               member["borrowed"].remove(book_id)
         book["available"] = True
         book["borrower"] = None
         book["due_date"] = None
         return {"book": book, "late_fee": fee}
-
     # ---- reports --------------------------------------------------------
     def overdue_report(self, today=None):
         """List overdue books with how late they are and the fee owed."""
